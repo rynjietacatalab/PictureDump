@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11111a">
+    <title>Admin · The Big Reveal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>THE BIG REVEAL</span>
+        </a>
+        <span class="topbar-note">Private admin</span>
+      </nav>
+
+      <section class="admin-section">
+        <div class="admin-card">
+          {% if authenticated %}
+            <p class="eyebrow">ADMIN PANEL</p>
+            <h1>Manage the reveal.</h1>
+            <p class="admin-description">Upload a new picture to replace the one visitors currently see.</p>
+
+            {% if request.args.get("uploaded") %}
+              <p class="success-message" role="status">Picture uploaded. The new reveal is live.</p>
+            {% endif %}
+
+            <form class="admin-form" action="{{ url_for('admin_upload') }}" method="post" enctype="multipart/form-data">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <label for="picture">Choose a picture <span>JPG, PNG, or WebP · up to 8 MB</span></label>
+              <input id="picture" name="picture" type="file" accept="image/jpeg,image/png,image/webp" required>
+              <button type="submit">Upload new picture <span aria-hidden="true">↗</span></button>
+            </form>
+            {% if error %}<p class="error-message" role="alert">{{ error }}</p>{% endif %}
+            <p class="privacy-note">Only upload pictures you own or have permission to share. Anyone visiting the public page can see the uploaded picture.</p>
+
+            <form class="logout-form" action="{{ url_for('admin_logout') }}" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="secondary-button" type="submit">Log out</button>
+            </form>
+          {% else %}
+            <p class="eyebrow">RESTRICTED AREA</p>
+            <h1>Admin sign in.</h1>
+            <p class="admin-description">Enter your admin password to manage the picture on the public page.</p>
+
+            <form class="admin-form" action="{{ url_for('admin') }}" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" required>
+              <button type="submit">Sign in <span aria-hidden="true">↗</span></button>
+            </form>
+            {% if error %}<p class="error-message" role="alert">{{ error }}</p>{% endif %}
+          {% endif %}
+        </div>
+      </section>
+
+      <footer>
+        <a href="/">← Back to the site</a>
+        <span>Keep it kind. <span class="footer-heart">♥</span></span>
+      </footer>
+    </main>
+  </body>
+</html>

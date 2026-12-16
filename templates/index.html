@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11111a">
+    <title>Definitely Not a Prank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="topbar" aria-label="Main navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>THE BIG REVEAL</span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Totally normal website</span>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="sparkle">✦</span> A VERY IMPORTANT ANNOUNCEMENT</p>
+          <h1>We have something<br>to show <span>you.</span></h1>
+          <p class="subtitle">A picture is worth a thousand words. This one? Probably worth at least a little laugh.</p>
+          <a class="scroll-link" href="#reveal">↓ &nbsp; Take a look</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-card">
+            <span class="art-star star-one">✦</span>
+            <span class="art-star star-two">✳</span>
+            <span class="art-face">?</span>
+            <span class="art-caption">nothing suspicious here</span>
+          </div>
+          <span class="floating-note note-one">👀</span>
+          <span class="floating-note note-two">shhh...</span>
+        </div>
+      </section>
+
+      <section class="reveal-section" id="reveal">
+        <div class="section-heading">
+          <p class="eyebrow">THE MOMENT OF TRUTH</p>
+          <h2>{% if image_url %}Okay, here it is.{% else %}The big reveal.{% endif %}</h2>
+        </div>
+
+        {% if image_url %}
+          <div class="image-frame">
+            <img class="reveal-image" src="{{ image_url }}" alt="The latest uploaded picture">
+            <span class="image-sticker">you've been got ✨</span>
+          </div>
+          <p class="reveal-caption">And that's the whole joke. Have a good one. ✌️</p>
+        {% else %}
+          <div class="empty-card">
+            <div class="empty-icon" aria-hidden="true">▧</div>
+            <p class="empty-title">The picture goes here</p>
+            <p class="empty-copy">Add your image below and it’ll appear right here for the big reveal.</p>
+          </div>
+        {% endif %}
+
+      </section>
+
+      <footer>
+        <span>Made for harmless laughs.</span>
+        <span>Keep it kind. <span class="footer-heart">♥</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
